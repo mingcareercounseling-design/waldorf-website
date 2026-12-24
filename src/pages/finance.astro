@@ -16,54 +16,84 @@ import Navigation from '../components/Navigation.astro';
   <section class="section">
     <div class="container">
       <p class="intro">依據相關法規要求，以下公開本校預算書、決算書及財務報表，供家長及社會大眾查閱。</p>
-
+      <div class="finance-section">
+        <h2>115 學年度</h2>
+        <div class="finance-item">
+          <div class="finance-info">
+            <h3>115學年度預算書</h3>
+            <p class="date">公告日期：115年10月</p>
+          </div>
+          <a href="/115-budget.pdf" class="download-btn">下載 PDF</a>
+        </div>
+</div>
       <div class="finance-section">
         <h2>114 學年度</h2>
-        
         <div class="finance-item">
           <div class="finance-info">
             <h3>114學年度預算書</h3>
-            <p class="date">公告日期：114年10月</p>
+            <p class="date">公告日期：114年9月</p>
           </div>
-          <a href="#" class="download-btn">下載 PDF</a>
+          <a href="/114-budget.pdf.pdf" class="download-btn">下載 PDF</a>
         </div>
-      </div>
+        <div class="finance-item">
+          <div class="finance-info">
+            <h3>114學年度決算書</h3>
+            <p class="date">公告日期：115年12月</p>
+          </div>
+          <a href="/114-final-accounts.pdf" class="download-btn">下載 PDF</a>
+        </div>
 
+
+        <div class="finance-item">
+          <div class="finance-info">
+            <h3>114學年度監察人查核報告</h3>
+            <p class="date">公告日期：115年12月</p>
+          </div>
+          <a href="/114-audit-report.pdf" class="download-btn">下載 PDF</a>
+        </div>
+</div>
       <div class="finance-section">
         <h2>113 學年度</h2>
-        
-        <div class="finance-item">
+         <div class="finance-item">
           <div class="finance-info">
             <h3>113學年度決算書</h3>
             <p class="date">公告日期：114年10月</p>
           </div>
-          <a href="#" class="download-btn">下載 PDF</a>
+          <a href="/113-final-accounts.pdf.pdf" class="download-btn">下載 PDF</a>
         </div>
 
-        <div class="finance-item">
-          <div class="finance-info">
-            <h3>113學年度財務報表</h3>
-            <p class="date">公告日期：114年10月</p>
-          </div>
-          <a href="#" class="download-btn">下載 PDF</a>
-        </div>
 
         <div class="finance-item">
           <div class="finance-info">
             <h3>113學年度監察人查核報告</h3>
             <p class="date">公告日期：114年10月</p>
           </div>
-          <a href="#" class="download-btn">下載 PDF</a>
+          <a href="/113-audit-report.pdf.pdf" class="download-btn">下載 PDF</a>
         </div>
       </div>
 
-    </div>
-  </section>
-
-  <footer class="footer">
+ 
     <div class="container">
       <p>© 2026 光禾華德福實驗學校. All rights reserved.</p>
     </div>
+      <div class="finance-section">
+        <h2>113學年度財務報表</h2>
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <img
+            src="/113-1.jpg"
+            alt="113學年度財務報表第一頁"
+            style="width: 100%; height: auto; display: block;"
+          />
+          <img
+            src="/113-2.jpg"
+            alt="113學年度財務報表第二頁"
+            style="width: 100%; height: auto; display: block;"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+ <footer class="footer">
   </footer>
 </Layout>
 
