@@ -14,7 +14,7 @@ import Navigation from '../../components/Navigation.astro';
 
   <section class="section">
 　<div class="container">
-      <div class="info-card">
+      <div class="info-card brochure-card">
         <h2>國小部招生簡章</h2>
         <p>國小部招生簡章，歡迎下載參閱：</p>
         <div class="download-links">
@@ -32,7 +32,7 @@ import Navigation from '../../components/Navigation.astro';
       </div>
 
 　<div class="container">
-      <div class="info-card">
+      <div class="info-card brochure-card">
         <h2>國中部招生簡章</h2>
         <p>國中部招生簡章，歡迎下載參閱：</p>
         <div class="download-links">
@@ -49,7 +49,7 @@ import Navigation from '../../components/Navigation.astro';
         </div>
       </div>
 
-      <div class="info-card">
+      <div class="info-card brochure-card">
         <h2>高中部招生簡章</h2>
         <p>高中部招生簡章，歡迎下載參閱：</p>
         <div class="download-links">
@@ -180,6 +180,11 @@ import Navigation from '../../components/Navigation.astro';
     border-radius: 20px;
     margin-bottom: 2rem;
     box-shadow: 0 10px 40px rgba(139,69,19,0.1);
+  }
+
+  .brochure-card h2,
+  .brochure-card > p {
+    font-family: 'Noto Serif TC', 'PMingLiU', 'MingLiU', serif;
   }
 
   .info-card h2 {
