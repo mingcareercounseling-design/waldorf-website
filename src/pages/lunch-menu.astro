@@ -1,6 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
+
+const menus = [
+  ['1151221-1151224菜單.jpg', '115年12月21日－12月24日'],
+  ['1151214-1151218菜單.jpg', '115年12月14日－12月18日'],
+  ['1151207-1151211菜單.jpg', '115年12月7日－12月11日'],
+  ['1151130-1151204 菜單.jpg', '115年11月30日－12月4日'],
+  ['1151123-1151127 菜單.jpg', '115年11月23日－11月27日'],
+  ['1151116-1151120菜單.jpg', '115年11月16日－11月20日'],
+  ['1151027-1151030菜單.jpg', '115年10月27日－10月30日'],
+  ['1151019-1151023菜單.jpg', '115年10月19日－10月23日'],
+  ['1151012-1151016菜單.jpg', '115年10月12日－10月16日'],
+  ['1151005-1151009菜單.jpg', '115年10月5日－10月9日'],
+  ['1150929-1151002菜單.jpg', '115年9月29日－10月2日'],
+  ['1150921-1150924菜單.jpg', '115年9月21日－9月24日'],
+  ['1150914-1150918菜單.jpg', '115年9月14日－9月18日'],
+  ['1150907-1150911菜單.jpg', '115年9月7日－9月11日'],
+  ['1150831-1150904菜單.jpg', '115年8月31日－9月4日'],
+  ['1150824-1150828菜單.jpg', '115年8月24日－8月28日'],
+];
 ---
 
 <Layout title="午餐菜單 | 光禾華德福">
@@ -9,16 +28,21 @@ import Navigation from '../components/Navigation.astro';
   <section class="hero-small">
     <div class="container">
       <h1>午餐菜單</h1>
-      <p>光禾華德福實驗學校午餐資訊</p>
+      <p>光禾華德福實驗學校每週午餐菜單</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="menu-card">
-        <h2>每月午餐菜單</h2>
-        <p>學校午餐菜單將於本頁公告。</p>
-        <p>如需當月菜單資訊，請洽學校辦公室。</p>
+      <div class="menu-grid">
+        {menus.map(([file, dates]) => (
+          <article class="menu-card">
+            <h2>{dates}</h2>
+            <a href={`/lunch-menu/${encodeURIComponent(file)}`} target="_blank" rel="noreferrer" aria-label={`${dates}午餐菜單，開啟原圖`}>
+              <img src={`/lunch-menu/${encodeURIComponent(file)}`} alt={`${dates}午餐菜單`} loading="lazy" />
+            </a>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -37,22 +61,48 @@ import Navigation from '../components/Navigation.astro';
     margin: 0 auto;
   }
 
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
   .menu-card {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 2rem;
-    border-radius: 18px;
+    margin: 0;
+    padding: 1rem;
+    border-radius: 14px;
     background: white;
     box-shadow: 0 8px 30px rgba(139, 69, 19, 0.1);
   }
 
   .menu-card h2 {
-    margin-top: 0;
-    color: #8B4513;
+    margin: 0 0 0.8rem;
+    color: #654321;
+    font-size: 1.05rem;
+    text-align: center;
   }
 
-  .menu-card p {
-    color: #555;
-    line-height: 1.8;
+  .menu-card a {
+    display: block;
+  }
+
+  .menu-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .menu-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
