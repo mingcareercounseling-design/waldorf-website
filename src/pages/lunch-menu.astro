@@ -20,6 +20,9 @@ const menus = [
   ['1150831-1150904菜單.jpg', '115年8月31日－9月4日'],
   ['1150824-1150828菜單.jpg', '115年8月24日－8月28日'],
 ];
+
+const recentMenus = menus.slice(0, 6);
+const archivedMenus = menus.slice(6);
 ---
 
 <Layout title="午餐菜單 | 光禾華德福">
@@ -35,7 +38,7 @@ const menus = [
   <section class="section">
     <div class="container">
       <div class="menu-grid">
-        {menus.map(([file, dates]) => (
+        {recentMenus.map(([file, dates]) => (
           <article class="menu-card">
             <h2>{dates}</h2>
             <a href={`/lunch-menu/${encodeURIComponent(file)}`} target="_blank" rel="noreferrer" aria-label={`${dates}午餐菜單，開啟原圖`}>
@@ -44,6 +47,20 @@ const menus = [
           </article>
         ))}
       </div>
+
+      <details class="archive-toggle">
+        <summary>115年8月24日－115年10月30日午餐菜單</summary>
+        <div class="menu-grid">
+          {archivedMenus.map(([file, dates]) => (
+            <article class="menu-card">
+              <h2>{dates}</h2>
+              <a href={`/lunch-menu/${encodeURIComponent(file)}`} target="_blank" rel="noreferrer" aria-label={`${dates}午餐菜單，開啟原圖`}>
+                <img src={`/lunch-menu/${encodeURIComponent(file)}`} alt={`${dates}午餐菜單`} loading="lazy" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </details>
     </div>
   </section>
 </Layout>
@@ -75,6 +92,38 @@ const menus = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
+  }
+
+  .archive-toggle {
+    margin-top: 2rem;
+  }
+
+  .archive-toggle summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    color: #654321;
+    background: #f5f0e9;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .archive-toggle summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .archive-toggle summary::after {
+    content: '＋';
+    float: right;
+  }
+
+  .archive-toggle[open] summary::after {
+    content: '－';
+  }
+
+  .archive-toggle .menu-grid {
+    margin-top: 1.25rem;
   }
 
   .menu-card {
