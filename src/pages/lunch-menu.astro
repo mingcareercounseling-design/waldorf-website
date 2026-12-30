@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+---
+
+<Layout title="午餐菜單 | 光禾華德福">
+  <Navigation />
+
+  <section class="hero-small">
+    <div class="container">
+      <h1>午餐菜單</h1>
+      <p>光禾華德福實驗學校午餐資訊</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="menu-card">
+        <h2>每月午餐菜單</h2>
+        <p>學校午餐菜單將於本頁公告。</p>
+        <p>如需當月菜單資訊，請洽學校辦公室。</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-small {
+    background: linear-gradient(135deg, #8B4513, #228B22);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 8px 30px rgba(139, 69, 19, 0.1);
+  }
+
+  .menu-card h2 {
+    margin-top: 0;
+    color: #8B4513;
+  }
+
+  .menu-card p {
+    color: #555;
+    line-height: 1.8;
+  }
+</style>
